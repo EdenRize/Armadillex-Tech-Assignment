@@ -1,5 +1,7 @@
 <template>
   <div class="tickets-table-wrapper flex column">
+    <!-- REVIEW.md #9 - It would be better to add a generic AppTable that
+     uses q-table for readability and reuseability -->
     <q-table
       v-model:pagination="pagination"
       flat
