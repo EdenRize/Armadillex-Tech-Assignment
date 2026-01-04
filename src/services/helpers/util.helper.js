@@ -23,12 +23,17 @@ export const formatDateByFormat = (dateString, dateFormat = 'MMM d') => {
  * @param {Boolean} descending - Sort in descending order
  * @returns {Array} - Sorted array
  */
+    // REVIEW.md #4 - this function is un-generic, consider refactoring.
+    // Better approach: accept a 'type' parameter (e.g., 'date', 'string', 'number') to determine comparison logic,
+    // making the function reusable for any entity without hardcoded field names.
 export function sortItems(items, sortBy, descending) {
   const sorted = [...items].sort((a, b) => {
     const aVal = a[sortBy] || ''
     const bVal = b[sortBy] || ''
 
     // Handle date fields
+    // REVIEW.md #4 - There is a bug. getDate only gets the day of month, not full date comparison.
+    // change to getTime() for full date comparison.
     if (sortBy.toLowerCase().includes('date')) {
       const aDay = aVal ? new Date(aVal).getDate() : 0
       const bDay = bVal ? new Date(bVal).getDate() : 0
