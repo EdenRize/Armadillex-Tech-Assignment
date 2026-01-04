@@ -11,6 +11,7 @@ export function filterTickets(tickets, filterBy) {
 
   const searchTerm = filterBy.search ? filterBy.search.toLowerCase() : null
   const cutoffDate = getCutoffDate(filterBy.dateRange)
+  // REVIEW.md #6 - use DIRECTORIES.inReview instead of hardcoded 'in-review' for default value
   const status = filterBy.status || 'in-review'
 
   return ticketsToFilter.filter((ticket) => {
@@ -23,6 +24,7 @@ export function filterTickets(tickets, filterBy) {
     // Status filter condition
     let matchesStatus = true
     if (status) {
+       // REVIEW.md #6 - use DIRECTORIES keys instead of hardcoded values
       switch (status) {
         case 'in-review':
           matchesStatus = isTicketUnderReview(ticket.ticketStatus)

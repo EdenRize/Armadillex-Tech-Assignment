@@ -41,6 +41,7 @@ export const DATE_RANGE_OPTIONS = [
   { label: 'Last 6 Months', value: '6m' },
 ]
 
+// REVIEW.md #6 - a lot of hardcoded values, consider putting them in a constant (for example: productName, dateSubmitted, dateCreated)
 export const TICKET_COLUMNS = [
   {
     name: 'productName',

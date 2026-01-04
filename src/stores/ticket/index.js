@@ -89,6 +89,7 @@ export const useTicketStore = defineStore('ticket', () => {
     filterBy,
     tableState,
     selectedTicketId,
+    // REVIEW.md #6 - consider using the status constant for default value
     activeDirectory: computed(() => filterBy.value.status || 'in-review'),
 
     // Data
