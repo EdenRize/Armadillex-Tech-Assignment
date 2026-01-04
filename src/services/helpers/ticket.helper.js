@@ -46,6 +46,8 @@ export function filterTickets(tickets, filterBy) {
     }
 
     // Date range condition
+    // REVIEW.md #3 - the condition is wrong, it should be: !cutoffDate || new Date(ticket.dateCreated) >= cutoffDate.
+    // the current implementation filters out tickets created after the cutoff date instead of before (good for future dates).
     const matchesDateRange =
       !cutoffDate || new Date(ticket.dateCreated) <= cutoffDate
 
