@@ -4,7 +4,7 @@
       <h2 class="filter-title text-16 text-primary text-font-semibold">
         {{ currentDirectoryLabel }}
       </h2>
-
+      
       <div class="filter-controls">
         <q-input
           :model-value="filterByToEdit.search"
@@ -98,6 +98,8 @@
   } from 'src/services/consts/ticket.const'
 
   const ticketStore = useTicketStore()
+  // REVIEW.md #8 - This copy is unnecessary, and creates 2 sources of truth.
+  // instead we could use model-value with ticketStore.filterBy directly
   const filterByToEdit = reactive({
     search: ticketStore.filterBy.search,
     dateRange: ticketStore.filterBy.dateRange,
