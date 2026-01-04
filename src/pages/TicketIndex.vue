@@ -15,6 +15,8 @@
       <div class="tickets-layout">
         <ticket-directory-nav class="tickets-nav" />
 
+           <!--  REVIEW.md #1 - Maybe we can make the TicketFilter and TicketTable components
+           more generic and reusable by passing props to them -->
         <div class="tickets-main">
           <ticket-filter />
 
