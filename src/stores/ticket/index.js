@@ -13,6 +13,9 @@ import {
 } from 'src/services/consts/ticket.const'
 import { sortItems } from 'src/services/helpers/util.helper'
 
+// REVIEW.md #2 - Consider replacing the store with states inside the parent component (TicketIndex.vue) and passing as props to children for better component reusability.
+// Components can call useTicketsQuery() directly for server data instead of accessing through store.
+
 export const useTicketStore = defineStore('ticket', () => {
   // Data fetching via composable
   const { tickets, isLoading, error, refetch } = useTicketsQuery()
