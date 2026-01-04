@@ -41,6 +41,8 @@ export const useTicketStore = defineStore('ticket', () => {
   const hasActiveFilters = computed(() => {
     return !!filterBy.value.search || filterBy.value.dateRange !== null
   })
+  // REVIEW.md #5 - Performance consideration: calls filterTickets() once per directory.
+  // For better performance at scale, consider a single-pass approach counting all directories in one loop.
   const directoryCounts = computed(() => {
     return TICKET_DIRECTORIES.reduce((counts, directory) => {
       const statusTickets = filterTickets(allTickets.value, {
