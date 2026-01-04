@@ -7,6 +7,8 @@ import {
 } from 'src/services/consts/ticket.const'
 
 export function filterTickets(tickets, filterBy) {
+  // REVIEW.md #7 - tickets might be undefined/null. add a default empty array to avoid runtime errors.
+  // also, it needs a type check to ensure it's an array.
   const ticketsToFilter = [...tickets]
 
   const searchTerm = filterBy.search ? filterBy.search.toLowerCase() : null
