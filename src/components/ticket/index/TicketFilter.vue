@@ -107,6 +107,8 @@
 
   const currentDirectoryLabel = computed(() => {
     const directory = TICKET_DIRECTORIES.find(
+      // REVIEW.md #10 - why not use ticketStore.activeDirectory?
+      // also, we have const currentDirectoryLabel defined in TicketTable.vue also, seems repetitive
       (dir) => dir.id === ticketStore.filterBy.status
     )
     return directory?.label || 'All Requests'
